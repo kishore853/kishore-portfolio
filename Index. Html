@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kishore | Social Media Manager</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0B0F1A;
+      --card:#111827;
+      --stroke:rgba(255,255,255,0.08);
+      --text:#E5E7EB;
+      --muted:#94A3B8;
+      --cyan:#22D3EE;
+      --purple:#A78BFA;
+      --success:#34D399;
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1000px 600px at 20% 10%, rgba(34,211,238,0.12), transparent 60%),
+                  radial-gradient(900px 600px at 80% 20%, rgba(167,139,250,0.10), transparent 55%),
+                  radial-gradient(900px 600px at 50% 100%, rgba(34,211,238,0.06), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:22px}
+
+    /* Navbar */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,15,26,0.55);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 22px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .brand{
+      display:flex;gap:10px;align-items:center;
+      font-family:Poppins, sans-serif;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:999px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 18px rgba(34,211,238,0.55);
+    }
+    .nav-links{
+      display:flex;
+      gap:18px;
+      font-size:14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:16px;
+      border:1px solid rgba(34,211,238,0.22);
+      background: rgba(34,211,238,0.10);
+      box-shadow: 0 0 0 rgba(34,211,238,0.0);
+      transition: all 0.25s ease;
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 18px 60px rgba(34,211,238,0.12);
+      border-color: rgba(34,211,238,0.45);
+    }
+
+    /* Hero */
+    .hero{
+      padding:44px 0 20px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+
+    .card{
+      background: rgba(17,24,39,0.72);
+      border:1px solid var(--stroke);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(800px 300px at 20% 10%, rgba(34,211,238,0.20), transparent 55%),
+                  radial-gradient(600px 300px at 80% 30%, rgba(167,139,250,0.14), transparent 60%);
+      pointer-events:none;
+      opacity:0.9;
+    }
+    .card > *{position:relative}
+
+    .hero-left{padding:26px}
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size:13px;
+      width: fit-content;
+    }
+    .pill b{color: var(--text)}
+    h1{
+      font-family:Poppins, sans-serif;
+      font-size: 44px;
+      line-height:1.05;
+      margin:14px 0 10px;
+      letter-spacing:-0.6px;
+    }
+    .gradient{
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .subtitle{
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+      max-width: 58ch;
+    }
+    .hero-actions{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.10);
+    }
+    .btn-ghost:hover{border-color: rgba(167,139,250,0.35)}
+
+    /* Right card */
+    .hero-right{padding:20px}
+    .mini-title{
+      font-family:Poppins, sans-serif;
+      font-weight:600;
+      font-size:14px;
+      color: var(--muted);
+      margin-bottom:10px;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .stat{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+    .stat .num{
+      font-family:Poppins, sans-serif;
+      font-weight:700;
+      font-size:18px;
+      margin-bottom:4px;
+    }
+    .stat .lbl{
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    /* Section */
+    section{padding:18px 0}
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      margin:10px 0 14px;
+    }
+    .section-head h2{
+      font-family:Poppins, sans-serif;
+      font-size:20px;
+      letter-spacing:-0.2px;
+    }
+    .section-head p{
+      color: var(--muted);
+      font-size:14px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){
+      .grid-2{grid-template-columns:1fr}
+    }
+
+    .block{padding:20px}
+    .list{
+      margin-top:10px;
+      display:grid;
+      gap:10px;
+    }
+    .li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color: var(--muted);
+      line-height:1.55;
+      font-size:14px;
+    }
+    .tick{
+      width:10px;height:10px;margin-top:6px;border-radius:999px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 14px rgba(34,211,238,0.35);
+      flex:0 0 auto;
+    }
+
+    /* Skills chips */
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .chip{
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.09);
+    }
+    .chip:hover{
+      border-color: rgba(34,211,238,0.35);
+      transform: translateY(-1px);
+      transition: 0.2s ease;
+    }
+
+    /* Projects */
+    .projects{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 1000px){
+      .projects{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 700px){
+      .projects{grid-template-columns:1fr}
+    }
+
+    .proj{padding:18px}
+    .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .tag{
+      font-size:12px;
+      color: var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+    .proj h3{
+      font-family:Poppins, sans-serif;
+      font-size:16px;
+      margin-top:8px;
+    }
+    .proj p{
+      margin-top:8px;
+      color: var(--muted);
+      line-height:1.55;
+      font-size:14px;
+    }
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){
+      .contact-grid{grid-template-columns:1fr}
+    }
+    .contact-box{padding:20px}
+    .info{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .info a, .info div{
+      padding:12px 14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .info a:hover{
+      border-color: rgba(167,139,250,0.35);
+      color: var(--text);
+      transition:0.2s ease;
+    }
+
+    footer{
+      padding:20px 0 30px;
+      text-align:center;
+      color: var(--muted);
+      font-size:13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>Kishore<span class="gradient">.</span></div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="btn" href="#contact">Hire Me</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="card hero-left">
+        <div class="pill">
+          <span>✨</span>
+          <span>Available for <b>Social Media / Digital Marketing</b></span>
+        </div>
+
+        <h1>
+          Hi, I’m <span class="gradient">Kishore</span><br/>
+          Social Media Manager
+        </h1>
+
+        <p class="subtitle">
+          Enthusiastic Digital Marketing fresher skilled in managing social media campaigns,
+          SEO optimization, and audience engagement analysis.
+          I create engaging content, write reel scripts, and help brands grow with consistent strategy.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="mailto:kishorebarani20@gmail.com">Email Me</a>
+          <a class="btn btn-ghost" href="tel:+916374910801">Call</a>
+          <a class="btn btn-ghost" href="#projects">View Projects</a>
+        </div>
+      </div>
+
+      <div class="card hero-right">
+        <div class="mini-title">Quick Highlights</div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="num">1 Month</div>
+            <div class="lbl">Social Media Content Writer Internship</div>
+          </div>
+          <div class="stat">
+            <div class="num">Meta + Google</div>
+            <div class="lbl">Ads + Analytics tools knowledge</div>
+          </div>
+          <div class="stat">
+            <div class="num">SEO</div>
+            <div class="lbl">Keyword research & competitor analysis</div>
+          </div>
+          <div class="stat">
+            <div class="num">Reels</div>
+            <div class="lbl">Scripts, captions, hashtag research</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT + EDUCATION -->
+    <section id="about">
+      <div class="section-head">
+        <h2>About Me</h2>
+        <p>Korattur, Chennai • Tamil Nadu</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card block">
+          <p class="subtitle">
+            I’m Kishore, a Digital Marketing fresher with hands-on internship experience in content writing
+            and social media execution at <b>Gloov Up</b>.
+            I love creating content that is engaging, trend-based, and aligned with brand goals.
+            I’m committed to delivering measurable results using modern tools and consistent strategy.
+          </p>
+
+          <div class="list">
+            <div class="li"><div class="tick"></div>Content Writing (Instagram, Facebook)</div>
+            <div class="li"><div class="tick"></div>Reel Scripts + Captions + Hashtag Research</div>
+            <div class="li"><div class="tick"></div>Audience Engagement + Trend Analysis</div>
+            <div class="li"><div class="tick"></div>SEO Basics + Keyword Research</div>
+          </div>
+        </div>
+
+        <div class="card block">
+          <div class="mini-title">Education</div>
+          <div class="list">
+            <div class="li">
+              <div class="tick"></div>
+              <div>
+                <b style="color:var(--text)">BBA</b> — Bharathidasan University<br/>
+                <span style="color:var(--muted)">62%</span>
+              </div>
+            </div>
+
+            <div class="li">
+              <div class="tick"></div>
+              <div>
+                <b style="color:var(--text)">12th</b> — Banadurai Higher Secondary School<br/>
+                <span style="color:var(--muted)">73%</span>
+              </div>
+            </div>
+
+            <div class="li">
+              <div class="tick"></div>
+              <div>
+                <b style="color:var(--text)">10th</b> — Banadurai Higher Secondary School<br/>
+                <span style="color:var(--muted)">67%</span>
+              </div>
+            </div>
+
+            <div class="li">
+              <div class="tick"></div>
+              <div>
+                <b style="color:var(--text)">Digital Marketing Course</b> — FITA Academy, Anna Nagar<br/>
+                <span style="color:var(--muted)">Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>Tools + Strategy + Execution</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card block">
+          <div class="mini-title">Core Digital Marketing</div>
+          <div class="chips">
+            <div class="chip">SEO (Search Engine Optimization)</div>
+            <div class="chip">Keyword Research</div>
+            <div class="chip">Competitor Analysis</div>
+            <div class="chip">Google Ads (Basics)</div>
+            <div class="chip">Meta Ads (Basics)</div>
+            <div class="chip">Social Media Management</div>
+          </div>
+        </div>
+
+        <div class="card block">
+          <div class="mini-title">Content + Tools</div>
+          <div class="chips">
+            <div class="chip">Content Creation (Posts / Reels / Stories)</div>
+            <div class="chip">Reel Scripts + Caption Writing</div>
+            <div class="chip">Hashtag Research</div>
+            <div class="chip">Meta Business Suite</div>
+            <div class="chip">Buffer</div>
+            <div class="chip">Hootsuite</div>
+            <div class="chip">Canva (Design)</div>
+            <div class="chip">Google Trends</div>
+            <div class="chip">Google Analytics (Basics)</div>
+            <div class="chip">Google Search Console</div>
+            <div class="chip">HTML (Basics)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>Internship + practical work</p>
+      </div>
+
+      <div class="card block">
+        <div class="mini-title">Social Media Content Writer — Intern (1 Month)</div>
+        <p class="subtitle" style="margin-top:10px">
+          Worked on Instagram & Facebook content writing for brand pages.
+          Supported content planning, hashtag research, and writing reel scripts and captions.
+        </p>
+
+        <div class="list">
+          <div class="li"><div class="tick"></div>Instagram & Facebook content writing</div>
+          <div class="li"><div class="tick"></div>Reel scripts & caption writing</div>
+          <div class="li"><div class="tick"></div>Hashtag research & content planning</div>
+          <div class="li"><div class="tick"></div>Trend-based content ideas for engagement</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>Sample works (I can replace with your real brand works)</p>
+      </div>
+
+      <div class="projects">
+
+        <div class="card proj">
+          <div class="pill">📌 Content Strategy</div>
+          <h3>Instagram Growth Content Plan</h3>
+          <p>
+            Created a weekly content plan including reels, carousel posts, and stories
+            with proper hashtags and trending hooks for better reach.
+          </p>
+          <div class="tagrow">
+            <div class="tag">Reels</div>
+            <div class="tag">Hashtags</div>
+            <div class="tag">Content Calendar</div>
+          </div>
+        </div>
+
+        <div class="card proj">
+          <div class="pill">🎬 Reel Scripts</div>
+          <h3>High-Retention Reel Script Writing</h3>
+          <p>
+            Wrote engaging reel scripts with strong hooks, simple language,
+            and CTA to increase watch time and engagement.
+          </p>
+          <div class="tagrow">
+            <div class="tag">Hook Writing</div>
+            <div class="tag">Captions</div>
+            <div class="tag">CTA</div>
+          </div>
+        </div>
+
+        <div class="card proj">
+          <div class="pill">📈 SEO + Research</div>
+          <h3>Keyword + Competitor Research</h3>
+          <p>
+            Performed keyword research and competitor analysis using Google tools.
+            Helped identify content gaps and topics for organic growth.
+          </p>
+          <div class="tagrow">
+            <div class="tag">SEO</div>
+            <div class="tag">Google Trends</div>
+            <div class="tag">Analysis</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Let’s work together ✨</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-box">
+          <div class="mini-title">Message</div>
+          <p class="subtitle" style="margin-top:10px">
+            If you're looking for a Social Media Manager who can handle content, reels, captions,
+            and social strategy — feel free to contact me.
+          </p>
+
+          <div class="hero-actions" style="margin-top:16px">
+            <a class="btn" href="mailto:kishorebarani20@gmail.com">kishorebarani20@gmail.com</a>
+            <a class="btn btn-ghost" href="tel:+916374910801">+91 63749 10801</a>
+          </div>
+        </div>
+
+        <div class="card contact-box">
+          <div class="mini-title">Details</div>
+
+          <div class="info">
+            <div>📍 Korattur 3rd East Avenue, Chennai</div>
+            <a href="mailto:kishorebarani20@gmail.com">📧 Email: kishorebarani20@gmail.com</a>
+            <a href="tel:+916374910801">📞 Phone: 6374910801</a>
+            <div>🌐 LinkedIn: (Add your link)</div>
+            <div>📷 Instagram: (Optional)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Kishore • Dark Premium Portfolio • Built for Social Media & Digital Marketing
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("year").innerText = new Date().getFullYear();
+  </script>
+</body>
+</html>
